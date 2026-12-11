@@ -3,11 +3,12 @@ message: "If you use this software, please cite the article below."
 title: "AO-IR pipeline: OpenBIM (IFC) to calibrated finite-element models"
 version: "1.0-cacaie-rev1"
 license: MIT
-repository-code: "https://github.com/OWNER/aoir-pipeline"
+repository-code: "https://github.com/ali87t/aoir-pipeline"
 authors:
   - family-names: Talebi
     given-names: Aliasghar
     affiliation: "Department of Structural and Geotechnical Engineering, Sapienza University of Rome"
+    orcid: "https://orcid.org/0000-0001-5928-0818"
   - family-names: Karluklu
     given-names: Dogan
     affiliation: "Department of Structural and Geotechnical Engineering, Sapienza University of Rome"
@@ -15,9 +16,11 @@ authors:
   - family-names: Potenza
     given-names: Francesco
     affiliation: "Department of Engineering and Geology, University \"G. d'Annunzio\" of Chieti-Pescara"
+    orcid: "https://orcid.org/0000-0002-2862-9930"
   - family-names: Gattulli
     given-names: Vincenzo
     affiliation: "Department of Structural and Geotechnical Engineering, Sapienza University of Rome"
+    orcid: "https://orcid.org/0000-0002-5336-3687"
 preferred-citation:
   type: article
   title: "A Traceable and Solver-Independent Framework for Automated OpenBIM-to-FEA Modeling and Structural Model Updating"
@@ -26,9 +29,13 @@ preferred-citation:
   authors:
     - family-names: Talebi
       given-names: Aliasghar
+      orcid: "https://orcid.org/0000-0001-5928-0818"
     - family-names: Karluklu
       given-names: Dogan
+      orcid: "https://orcid.org/0009-0002-6998-8291"
     - family-names: Potenza
       given-names: Francesco
+      orcid: "https://orcid.org/0000-0002-2862-9930"
     - family-names: Gattulli
       given-names: Vincenzo
+      orcid: "https://orcid.org/0000-0002-5336-3687"

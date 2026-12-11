@@ -19,6 +19,8 @@ OpenSees model, so all three solve the same structure.
 ## Install
 
 ```bash
+git clone https://github.com/ali87t/aoir-pipeline.git
+cd aoir-pipeline
 conda env create -f environment.yml      # creates the env "aoir"
 conda activate aoir
 python -m aoir --help
