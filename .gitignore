@@ -1,0 +1,46 @@
+# generated stage data (rebuild with: python -m aoir --case <name> run)
+cases/*/data/
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# solver side files (SAP2000 / MIDAS runs next to the exports)
+*.$2k
+*.sdb
+*.sbk
+*.ico
+*.K_*
+*.Y*
+!environment.yml
+*.msh
+*.LOG
+*.OUT
+*.mgb
+*.GA1
+*.GEIG
+
+# ── project data — remove these lines only if the owners agree to publish ──
+# real building models, survey masses, OMA results and paper runs
+cases/esedra/
+cases/esedra_rev/
+cases/stella/
+tests/baselines/esedra/
+tests/baselines/stella/
+paper/figures/_calib_*.json
+# internal notes on the legacy research repos
+docs/migration_from_legacy.md
+
+# solver result tables copied from SAP2000 / MIDAS
+*.xlsx
+*.xls
+*.ods
+~$*
+Untitled.*
+cases/roof/
+
+# local run output
+regression_log.txt
+*_log.txt
+scaling_out/

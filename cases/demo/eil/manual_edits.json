@@ -1,0 +1,286 @@
+{
+  "enabled": true,
+  "coord_tol": 0.3,
+  "set_orientation": [
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=929 IPE300",
+      "global_id": "0GdoDdvHTD4upBWefKJ2lL",
+      "i": {
+        "coord": [
+          6.0,
+          5.0,
+          7.0
+        ]
+      },
+      "j": {
+        "coord": [
+          12.0,
+          5.0,
+          7.0
+        ]
+      },
+      "role": "beam"
+    },
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=231 IPE300",
+      "global_id": "0A7vuUAHPC$B9s4aaWkaOw",
+      "i": {
+        "coord": [
+          0.0,
+          0.0,
+          3.5
+        ]
+      },
+      "j": {
+        "coord": [
+          6.0,
+          0.0,
+          3.5
+        ]
+      },
+      "role": "beam"
+    },
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=261 IPE300",
+      "global_id": "3KKrmXydLCc8iErmMuA123",
+      "i": {
+        "coord": [
+          6.0,
+          0.0,
+          3.5
+        ]
+      },
+      "j": {
+        "coord": [
+          12.0,
+          0.0,
+          3.5
+        ]
+      },
+      "role": "beam"
+    },
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=290 IPE300",
+      "global_id": "2GlJ44VSn1SgAhr0XUZ64U",
+      "i": {
+        "coord": [
+          0.0,
+          5.0,
+          3.5
+        ]
+      },
+      "j": {
+        "coord": [
+          6.0,
+          5.0,
+          3.5
+        ]
+      },
+      "role": "beam"
+    },
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=319 IPE300",
+      "global_id": "1N_dR9BXX2NhfMv3kuEbPl",
+      "i": {
+        "coord": [
+          6.0,
+          5.0,
+          3.5
+        ]
+      },
+      "j": {
+        "coord": [
+          12.0,
+          5.0,
+          3.5
+        ]
+      },
+      "role": "beam"
+    },
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=348 IPE300",
+      "global_id": "1e6AgyQ0nCCOTnpG9sCm77",
+      "i": {
+        "coord": [
+          0.0,
+          0.0,
+          3.5
+        ]
+      },
+      "j": {
+        "coord": [
+          0.0,
+          5.0,
+          3.5
+        ]
+      },
+      "role": "beam"
+    },
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=377 IPE300",
+      "global_id": "2Kg3JgRSH26xzdrEsbxgf5",
+      "i": {
+        "coord": [
+          6.0,
+          0.0,
+          3.5
+        ]
+      },
+      "j": {
+        "coord": [
+          6.0,
+          5.0,
+          3.5
+        ]
+      },
+      "role": "beam"
+    },
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=406 IPE300",
+      "global_id": "3gPTsJAWz3781eiIzpUscs",
+      "i": {
+        "coord": [
+          12.0,
+          0.0,
+          3.5
+        ]
+      },
+      "j": {
+        "coord": [
+          12.0,
+          5.0,
+          3.5
+        ]
+      },
+      "role": "beam"
+    },
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=841 IPE300",
+      "global_id": "0Y$WiNdhrEtQRMO8FgKeqf",
+      "i": {
+        "coord": [
+          0.0,
+          0.0,
+          7.0
+        ]
+      },
+      "j": {
+        "coord": [
+          6.0,
+          0.0,
+          7.0
+        ]
+      },
+      "role": "beam"
+    },
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=871 IPE300",
+      "global_id": "3rTXDnOr17oQEcQ6QgwP0U",
+      "i": {
+        "coord": [
+          6.0,
+          0.0,
+          7.0
+        ]
+      },
+      "j": {
+        "coord": [
+          12.0,
+          0.0,
+          7.0
+        ]
+      },
+      "role": "beam"
+    },
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=900 IPE300",
+      "global_id": "1RMT786T1Azu1zAfIIVgQf",
+      "i": {
+        "coord": [
+          0.0,
+          5.0,
+          7.0
+        ]
+      },
+      "j": {
+        "coord": [
+          6.0,
+          5.0,
+          7.0
+        ]
+      },
+      "role": "beam"
+    },
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=958 IPE300",
+      "global_id": "33iZ1U6cDF59IM15xB3fz4",
+      "i": {
+        "coord": [
+          0.0,
+          0.0,
+          7.0
+        ]
+      },
+      "j": {
+        "coord": [
+          0.0,
+          5.0,
+          7.0
+        ]
+      },
+      "role": "beam"
+    },
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=987 IPE300",
+      "global_id": "09M5699vf3YfSF4ZTZBPnY",
+      "i": {
+        "coord": [
+          6.0,
+          0.0,
+          7.0
+        ]
+      },
+      "j": {
+        "coord": [
+          6.0,
+          5.0,
+          7.0
+        ]
+      },
+      "role": "beam"
+    },
+    {
+      "angle_deg": 0.0,
+      "note": "view_orientation id=1016 IPE300",
+      "global_id": "1jjPehsC1DMflCmAElv6b3",
+      "i": {
+        "coord": [
+          12.0,
+          0.0,
+          7.0
+        ]
+      },
+      "j": {
+        "coord": [
+          12.0,
+          5.0,
+          7.0
+        ]
+      },
+      "role": "beam"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+name: aoir
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - matplotlib
+  - ifcopenshell>=0.8
+  - tk
+  - pyvista
+  - pyvistaqt
+  - qtpy
+  - pyqt
+  - vedo
+  - openpyxl          # compare_sap: read SAP2000 tables exported as .xlsx
+  - pytest
+  - pip
+  - pip:
+      - openseespy>=3.5

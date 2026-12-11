@@ -1,0 +1,279 @@
+{
+  "_note": "Paper figure fig_calib_results (STELLA + Exedra Hall). 'case' = folder under cases/; updating_dir / runs_root are relative to that case. Run: python -m aoir.viz.calib_results [fresh]",
+  "out_dir": "paper/figures",
+  "cases": {
+    "stella": {
+      "title": "STELLA",
+      "updating_dir": "data/updating/locked",
+      "targets": [
+        {
+          "label": "O1"
+        },
+        {
+          "label": "O2"
+        },
+        {
+          "label": "O3",
+          "f": 4.688,
+          "nr": true
+        },
+        {
+          "label": "O4"
+        },
+        {
+          "label": "O5",
+          "f": 7.7,
+          "nr": true
+        }
+      ],
+      "show_mac": false,
+      "mode_zoom": 1.15,
+      "mode_wspace": 0.12,
+      "pair_override": {
+        "baseline": {
+          "O2": 5.436,
+          "O4": 10.35
+        }
+      },
+      "params_log": false,
+      "params": [
+        {
+          "key": [
+            "L100"
+          ],
+          "label": "$\\alpha_\\mathrm{L100}$",
+          "bounds": [
+            0.1,
+            1.0
+          ]
+        },
+        {
+          "key": [
+            "RO120"
+          ],
+          "label": "$\\alpha_\\mathrm{RO120}$",
+          "bounds": [
+            0.1,
+            1.0
+          ]
+        },
+        {
+          "key": [
+            "HEB360"
+          ],
+          "label": "$\\iota_\\mathrm{HEB360}$",
+          "bounds": [
+            0.3,
+            1.3
+          ]
+        }
+      ],
+      "runs_root": "data/updating",
+      "runs": [
+        {
+          "name": "locked",
+          "family": 1,
+          "reported": true,
+          "values": {
+            "L100": 0.2265,
+            "RO120": 0.666,
+            "HEB360": 1.11
+          }
+        },
+        {
+          "name": "s1",
+          "family": 1,
+          "values": {
+            "L100": 0.2265,
+            "RO120": 0.666,
+            "HEB360": 1.11
+          }
+        },
+        {
+          "name": "s2",
+          "family": 1,
+          "values": {
+            "L100": 0.2265,
+            "RO120": 0.666,
+            "HEB360": 1.11
+          }
+        },
+        {
+          "name": "s3",
+          "family": 1,
+          "values": {
+            "L100": 0.2265,
+            "RO120": 0.666,
+            "HEB360": 1.11
+          }
+        }
+      ],
+      "families": {
+        "1": "Converged runs (canonical + 3 seeds)"
+      },
+      "case": "stella"
+    },
+    "exedra": {
+      "title": "Exedra Hall",
+      "updating_dir": "data/updating/locked",
+      "targets": [
+        {
+          "label": "E1"
+        },
+        {
+          "label": "E2"
+        },
+        {
+          "label": "E3",
+          "f": 4.426,
+          "nr": true
+        },
+        {
+          "label": "E4"
+        }
+      ],
+      "show_mac": true,
+      "mode_zoom": 1.4,
+      "mode_wspace": -0.05,
+      "params_log": true,
+      "params": [
+        {
+          "key": [
+            "W1",
+            "UX"
+          ],
+          "label": "$k_x$ W1",
+          "bounds": [
+            100000.0,
+            100000000.0
+          ]
+        },
+        {
+          "key": [
+            "W2",
+            "UX"
+          ],
+          "label": "$k_x$ W2",
+          "bounds": [
+            100000.0,
+            100000000.0
+          ]
+        },
+        {
+          "key": [
+            "E_low",
+            "UX"
+          ],
+          "label": "$k_x$ E$_\\mathrm{low}$",
+          "bounds": [
+            100000.0,
+            100000000.0
+          ]
+        },
+        {
+          "key": [
+            "E_low",
+            "UY"
+          ],
+          "label": "$k_y$ E$_\\mathrm{low}$",
+          "bounds": [
+            100000.0,
+            100000000.0
+          ]
+        },
+        {
+          "key": [
+            "N1",
+            "UY"
+          ],
+          "label": "$k_y$ N1",
+          "bounds": [
+            100000.0,
+            100000000.0
+          ]
+        },
+        {
+          "key": [
+            "N2",
+            "UY"
+          ],
+          "label": "$k_y$ N2",
+          "bounds": [
+            100000.0,
+            100000000.0
+          ]
+        }
+      ],
+      "runs_root": "data/updating",
+      "runs": [
+        {
+          "name": "locked",
+          "family": 1,
+          "reported": true,
+          "values": {
+            "W1|UX": 1010000.0,
+            "W2|UX": 100000.0,
+            "E_low|UX": 13700000.0,
+            "E_low|UY": 69400000.0,
+            "N1|UY": 500000.0,
+            "N2|UY": 640000.0
+          }
+        },
+        {
+          "name": "s8",
+          "family": 1,
+          "values": {
+            "W1|UX": 1040000.0,
+            "W2|UX": 100000.0,
+            "E_low|UX": 12700000.0,
+            "E_low|UY": 100000000.0,
+            "N1|UY": 100000.0,
+            "N2|UY": 845000.0
+          }
+        },
+        {
+          "name": "s10",
+          "family": 1,
+          "values": {
+            "W1|UX": 1040000.0,
+            "W2|UX": 100000.0,
+            "E_low|UX": 12800000.0,
+            "E_low|UY": 100000000.0,
+            "N1|UY": 100000.0,
+            "N2|UY": 850000.0
+          }
+        },
+        {
+          "name": "s9",
+          "family": 2,
+          "values": {
+            "W1|UX": 16200000.0,
+            "W2|UX": 100000.0,
+            "E_low|UX": 210000.0,
+            "E_low|UY": 1230000.0,
+            "N1|UY": 2590000.0,
+            "N2|UY": 630000.0
+          }
+        },
+        {
+          "name": "s1",
+          "family": 2,
+          "use": false,
+          "values": {
+            "W1|UX": 13800000.0,
+            "W2|UX": 100000.0,
+            "E_low|UX": 195000.0,
+            "E_low|UY": 705000.0,
+            "N1|UY": 1740000.0,
+            "N2|UY": 990000.0
+          }
+        }
+      ],
+      "families": {
+        "1": "Family 1 (E$_\\mathrm{low}$ stiff in $x$)",
+        "2": "Family 2 (W1 stiff in $x$)"
+      },
+      "case": "esedra"
+    }
+  }
+}

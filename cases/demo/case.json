@@ -1,0 +1,21 @@
+{
+  "name": "demo",
+  "ifc": "model.ifc",
+  "scale": "global",
+  "description": "Synthetic 2-storey braced steel frame (tools/make_demo_frame.py)",
+  "figures": {
+    "oma": [
+      15.7787,
+      16.28,
+      20.6649
+    ],
+    "oma_labels": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "pairs": null,
+    "_note": "synthetic targets (tools/demo_synthetic_targets.py)",
+    "zoom3d": 0.85
+  }
+}

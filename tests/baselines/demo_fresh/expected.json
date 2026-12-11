@@ -1,0 +1,28 @@
+{
+ "_provenance": "smoke baseline of the new-case path (no legacy reference)",
+ "modal_freqs_hz": [
+  18.439619,
+  22.289518,
+  25.08255,
+  47.059652,
+  56.211645,
+  62.549343,
+  139.458825,
+  146.290794,
+  154.418498,
+  155.72005,
+  158.064238,
+  169.294092
+ ],
+ "fea_basic": {
+  "nodes": 20,
+  "elements": 42,
+  "supports": 6,
+  "diaphragms": 2,
+  "diaphragm_slaves": [
+   6,
+   6
+  ],
+  "total_mass_kg": 7164.03
+ }
+}

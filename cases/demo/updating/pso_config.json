@@ -1,0 +1,79 @@
+{
+  "_note": "SYNTHETIC targets: modes of this model with {'EA_L100X100X10': 0.5, 'EA_L80X80X8': 0.7} (tools/demo_synthetic_targets.py). PSO should recover these values.",
+  "model_id": "run1",
+  "io": {
+    "fea_basic": "data/fea/fea_basic.json",
+    "out_dir": "data/updating/run1",
+    "sensor_config": ""
+  },
+  "model": {
+    "release_i_factor": null
+  },
+  "support_groups": [],
+  "parameters": [
+    {
+      "name": "EA_L100X100X10",
+      "kind": "EA_scale",
+      "select": {
+        "section": "L100X100X10"
+      },
+      "min": 0.1,
+      "max": 1.0,
+      "scale": "lin",
+      "init": null,
+      "enabled": true
+    },
+    {
+      "name": "EA_L80X80X8",
+      "kind": "EA_scale",
+      "select": {
+        "section": "L80X80X8"
+      },
+      "min": 0.1,
+      "max": 1.0,
+      "scale": "lin",
+      "init": null,
+      "enabled": true
+    }
+  ],
+  "objective": {
+    "lambda_f": 1.0,
+    "lambda_m": 1.0,
+    "eps_f": 0.05,
+    "eps_mac": 0.1,
+    "use_mode_shapes": false,
+    "pairing": "mac_baseline",
+    "modes": [
+      {
+        "id": 1,
+        "f_meas": 15.7787,
+        "q": 0.3333333333333333
+      },
+      {
+        "id": 2,
+        "f_meas": 16.28,
+        "q": 0.3333333333333333
+      },
+      {
+        "id": 3,
+        "f_meas": 20.6649,
+        "q": 0.3333333333333333
+      }
+    ],
+    "oma_shapes": "",
+    "mac_min": 0.5,
+    "pair_window": 0.25
+  },
+  "pso": {
+    "n_particles": 12,
+    "n_iterations": 30,
+    "w": 0.72,
+    "c1": 1.49,
+    "c2": 1.49,
+    "seed": 42,
+    "tol": 1e-08,
+    "stall_iters": 0,
+    "n_modes": 8
+  },
+  "mode_shapes": {}
+}

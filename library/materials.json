@@ -1,0 +1,28 @@
+{
+  "_units": "SI — Pa, kg/m3",
+  "_note": "Keys are matched against IFC material names (case-insensitive substring). First match wins. Extend as needed.",
+
+  "Default Floor":           {"E": 24.9e9, "v": 0.2, "rho": 2403, "fc": 27.6e6,  "type": "CONCRETE"},
+  "Default Wall":            {"E": 24.9e9, "v": 0.2, "rho": 2403, "fc": 27.6e6,  "type": "CONCRETE"},
+  "Default Roof":            {"E": 24.9e9, "v": 0.2, "rho": 2403, "fc": 27.6e6,  "type": "CONCRETE"},
+  "Default":                 {"E": 24.9e9, "v": 0.2, "rho": 2403, "fc": 27.6e6,  "type": "CONCRETE"},
+
+  "Steel ASTM A992":          {"E": 200e9, "v": 0.3, "rho": 7850, "fy": 344.7e6, "fu": 448.2e6, "type": "STEEL"},
+  "Steel ASTM A36":           {"E": 200e9, "v": 0.3, "rho": 7850, "fy": 248.2e6, "fu": 400.0e6, "type": "STEEL"},
+  "Steel ASTM A572 Gr50":     {"E": 200e9, "v": 0.3, "rho": 7850, "fy": 344.7e6, "fu": 448.2e6, "type": "STEEL"},
+  "Steel S235":               {"E": 210e9, "v": 0.3, "rho": 7850, "fy": 235.0e6, "fu": 360.0e6, "type": "STEEL"},
+  "Steel S275":               {"E": 210e9, "v": 0.3, "rho": 7850, "fy": 275.0e6, "fu": 430.0e6, "type": "STEEL"},
+  "Steel S355":               {"E": 210e9, "v": 0.3, "rho": 7850, "fy": 355.0e6, "fu": 510.0e6, "type": "STEEL"},
+
+  "Concrete, Cast-in-Place gray": {"E": 24.9e9, "v": 0.2, "rho": 2403, "fc": 27.6e6,  "type": "CONCRETE"},
+  "Concrete C20/25":          {"E": 29.0e9, "v": 0.2, "rho": 2500, "fc": 20.0e6,  "type": "CONCRETE"},
+  "Concrete C25/30":          {"E": 30.5e9, "v": 0.2, "rho": 2500, "fc": 25.0e6,  "type": "CONCRETE"},
+  "Concrete C30/37":          {"E": 32.0e9, "v": 0.2, "rho": 2500, "fc": 30.0e6,  "type": "CONCRETE"},
+  "Concrete C35/45":          {"E": 34.0e9, "v": 0.2, "rho": 2500, "fc": 35.0e6,  "type": "CONCRETE"},
+  "Concrete C40/50":          {"E": 35.0e9, "v": 0.2, "rho": 2500, "fc": 40.0e6,  "type": "CONCRETE"},
+  "Concrete 4000Psi":         {"E": 24.9e9, "v": 0.2, "rho": 2403, "fc": 27.6e6,  "type": "CONCRETE"},
+  "Concrete 3000Psi":         {"E": 22.0e9, "v": 0.2, "rho": 2403, "fc": 20.7e6,  "type": "CONCRETE"},
+
+  "_fallback_STEEL":          {"E": 200e9, "v": 0.3, "rho": 7850, "fy": 250.0e6, "fu": 400.0e6, "type": "STEEL"},
+  "_fallback_CONCRETE":       {"E": 30.0e9, "v": 0.2, "rho": 2500, "fc": 25.0e6,  "type": "CONCRETE"}
+}

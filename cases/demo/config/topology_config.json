@@ -1,0 +1,22 @@
+{
+  "steps": {
+    "repair_axes": true,
+    "member_splits": true,
+    "brace_crosses": false,
+    "cleanup": true
+  },
+  "tolerances": {
+    "node_merge": 0.05,
+    "split": 0.12,
+    "brace_cross": 0.18,
+    "min_seg": 0.2,
+    "level_snap": 0.45,
+    "grid_cluster": 0.45,
+    "xy_snap": 0.45,
+    "brace_joint": 1.2,
+    "brace_line": 0.45
+  },
+  "levels": {
+    "manual": []
+  }
+}

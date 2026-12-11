@@ -1,0 +1,29 @@
+{
+  "tol": 0.05,
+  "tol_eps": 0.0001,
+  "snap_max": 2.0,
+  "snap_col_tol": 0.3,
+  "z_tol": 0.5,
+  "steps": {
+    "duplicates": true,
+    "verticality": true,
+    "node_merge": true,
+    "column_split": true,
+    "beam_connectivity": true,
+    "brace_connectivity": true,
+    "wall_slab_strip": true,
+    "column_enforce": true,
+    "joint_repair": true,
+    "manual_edits": true
+  },
+  "joint_repair": {
+    "enabled": true,
+    "merge_groups": [],
+    "brace_cross_nodes": "auto",
+    "brace_cross_max_gap": 0.75,
+    "brace_cross_max_move": 0.6,
+    "safe_joint_merge_enabled": true,
+    "safe_joint_merge_tol": 0.35,
+    "remove_degenerate": true
+  }
+}
