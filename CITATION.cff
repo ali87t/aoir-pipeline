@@ -24,7 +24,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-5336-3687"
 preferred-citation:
   type: article
-  title: "A Traceable and Solver-Independent Framework for Automated OpenBIM-to-FEA Modeling and Structural Model Updating"
+  title: "An Analysis-Oriented, Solver-Independent Representation for Automated OpenBIM-to-FE Modelling and Vibration-Based Updating"
   journal: "Computer-Aided Civil and Infrastructure Engineering"
   status: submitted
   authors:
