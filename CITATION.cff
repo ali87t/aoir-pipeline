@@ -3,6 +3,7 @@ message: "If you use this software, please cite the article below."
 title: "AO-IR pipeline: OpenBIM (IFC) to calibrated finite-element models"
 version: "1.0-cacaie-rev1"
 license: MIT
+doi: "10.5281/zenodo.25093078"
 repository-code: "https://github.com/ali87t/aoir-pipeline"
 authors:
   - family-names: Talebi

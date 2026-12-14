@@ -29,6 +29,9 @@ cases/stella/
 tests/baselines/esedra/
 tests/baselines/stella/
 paper/figures/_calib_*.json
+# revised-paper figures (Exedra corrected model) - not published yet
+paper/figures_rev/
+paper/calib_results_rev.json
 # internal notes on the legacy research repos
 docs/migration_from_legacy.md
 

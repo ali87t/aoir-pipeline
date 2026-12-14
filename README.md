@@ -1,5 +1,7 @@
 # AO-IR pipeline — OpenBIM (IFC) to calibrated finite-element models
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25093078.svg)](https://doi.org/10.5281/zenodo.25093078)
+
 From an IFC model of a framed structure to a solver-ready, calibrated FE model:
 
 ```
@@ -243,4 +245,6 @@ Cases whose folder is absent are skipped.
 Code: MIT licence (see `LICENSE`). The case data (IFC models, monitoring
 records, calibrated models) are not part of this repository; see the data
 availability statement of the article. If you use the code, please cite the
-article in `CITATION.cff`.
+article in `CITATION.cff`. The code is archived on Zenodo:
+https://doi.org/10.5281/zenodo.25093078 (all versions; v1.0-cacaie-rev1 =
+https://doi.org/10.5281/zenodo.25093079).

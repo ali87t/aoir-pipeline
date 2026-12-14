@@ -1440,11 +1440,14 @@ def fig_eil():
     allp = np.array([p for a, b, _ in C["before"] + C["after"] for p in (a, b)])
     nb = len(boxes)
     W = _mm("double")
-    fig = plt.figure(figsize=(W, W * (0.50 + 0.40 * nb)))
-    gs = fig.add_gridspec(1 + nb, 2, height_ratios=[1.3] + [1] * nb, hspace=0.08, wspace=0.0)
-    removed_all = {c: C["removed"][c] + C["removed_later"][c] for c in EIL_CAT}
+    # (a) on the left over all rows; one row per zoom box on the right:
+    # before control (abstraction) | after control + EIL
+    fig = plt.figure(figsize=(W, W * (0.12 + 0.25 * max(nb, 2))))
+    gs = fig.add_gridspec(nb, 3, width_ratios=[1.75, 1, 1], hspace=0.10, wspace=0.0,
+                          left=0.0, right=1.0, top=0.95, bottom=0.15)
 
-    ax = fig.add_subplot(gs[0, :], projection="3d"); _setup3d(ax, allp)
+    ax = fig.add_subplot(gs[:, 0], projection="3d"); _setup3d(ax, allp, 1.05)
+    ax.computed_zorder = False
     _draw_changes(ax, C["kept"], solid=C["added"], sup=C["supports"], moves=C["moves"])
     zoom_pts = []
     for i, bx in enumerate(boxes):
@@ -1454,24 +1457,26 @@ def fig_eil():
             P = allp
         zoom_pts.append(P)
         lo, hi = P.min(0), P.max(0)
-        _wirebox(ax, lo, hi)
-        ax.text(hi[0], lo[1], hi[2], f" ({chr(98 + i)})", color=INK,
-                fontsize=CFG["font_size"], zorder=7)
+        _wirebox(ax, lo, hi, lw=0.8)
+        ax.text(lo[0], hi[1], hi[2], f"({chr(98 + i)})", color=INK, ha="right", va="bottom",
+                fontsize=CFG["font_size"] + 1, fontweight="bold", zorder=9,
+                bbox=dict(fc="white", ec="none", pad=0.6, alpha=0.85))
     _label(ax, f"(a) After control + EIL: {len(C['after'])} members "
                f"(abstraction: {len(C['before'])})")
 
     for i, bx in enumerate(boxes):
         P = zoom_pts[i]
-        axb = fig.add_subplot(gs[1 + i, 0], projection="3d"); _setup3d(axb, P, 1.0)
+        lab = chr(98 + i)
+        axb = fig.add_subplot(gs[i, 1], projection="3d"); _setup3d(axb, P, 1.05)
         _draw_changes(axb, _clip(C["before_kept"], bx),
                       dashed={c: _clip(C["removed"][c], bx) for c in EIL_CAT})
-        _label(axb, f"({chr(98 + i)}) Before control (abstraction)")
-        axa = fig.add_subplot(gs[1 + i, 1], projection="3d"); _setup3d(axa, P, 1.0)
+        _label(axb, f"({lab}) Before control (abstraction)")
+        axa = fig.add_subplot(gs[i, 2], projection="3d"); _setup3d(axa, P, 1.05)
         _draw_changes(axa, _clip(C["kept"], bx),
                       solid={c: _clip(C["added"][c], bx) for c in EIL_CAT},
                       dashed={c: _clip(C["removed_later"][c], bx) for c in EIL_CAT},
                       sup=_pts_in(C["supports"], bx), moves=_pts_in(C["moves"], bx))
-        _label(axa, "After control + EIL")
+        _label(axa, f"({lab}) After control + EIL")
 
     h = [Line2D([], [], color=GHOST, lw=1, label="Unchanged")]
     for c, (col, lab) in EIL_CAT.items():
@@ -1482,8 +1487,8 @@ def fig_eil():
           Line2D([], [], marker="o", ls="", mfc="none", mec=INK, mew=0.5, ms=3.5,
                  label="EIL moved node")]
     fig.legend(handles=h, loc="lower center", ncol=3, frameon=False,
-               bbox_to_anchor=(0.5, 0.0))
-    fig.subplots_adjust(left=0, right=1, top=0.97, bottom=0.09)
+               bbox_to_anchor=(0.5, 0.0), fontsize=CFG["font_size"],
+               handlelength=2.2, columnspacing=1.5)
     _save(fig, "fig_eil")
 
     rows = [("members after abstraction", len(C["before"])),
@@ -1511,83 +1516,91 @@ def fig_eil():
 # ─────────────────────────────────────────────────────────────────────────────
 def fig_workflow():
     """Schematic of the pipeline (Fig. 2): automatic stages left to right, the
-    EIL below with the viewers that write it and its replay inside control.
-    Counts come from data/logs/eil_stats.json (python -m aoir --case C eil-stats)
-    when it exists."""
+    Engineer Input Layer (EIL) below with the viewers that write it (dashed) and
+    its replay inside control (solid). Counts come from data/logs/eil_stats.json
+    (python -m aoir --case C eil-stats) when it exists."""
     from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
     st = os.path.join(paths.LOG_DIR, "eil_stats.json")
     S = _load(st) if os.path.exists(st) else None
     W = CFG["width_mm"]["double"]
-    H = 50.0
+    H = 46.0
     fig = plt.figure(figsize=(W / 25.4, H / 25.4))
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
-    fs = CFG["font_size"] - 1
-    stages = [("IFC\nmodel", "model.ifc"),
-              ("Extraction", "raw\nentities"),
-              ("AO-IR", "geometry\ntopology\nattributes"),
-              ("Abstraction", "roles\nscale"),
-              ("Control", "steps 1–9\nautomatic\n10: EIL"),
-              ("Boundary\nconditions", "supports\nlinks\nmasses"),
-              ("FE model", "fea_basic\nmodal\nstatic"),
-              ("PSO\nupdating", "freq + MAC\nvs OMA"),
-              ("Export", "SAP2000\nMIDAS")]
+    fs = CFG["font_size"]            # titles 8 pt at full page width
+    fsd = CFG["font_size"] - 1       # details / labels 7 pt
+    stages = [("IFC model", "as authored"),
+              ("Extraction", "IFC entities"),
+              ("AO-IR", "geometry,\ntopology"),
+              ("Abstraction", "structural\nroles"),
+              ("Control", "automatic +\nEIL replay"),
+              ("Boundary\nconditions", "supports,\nmasses"),
+              ("FE model", "modal,\nstatic"),
+              ("PSO\nupdating", "frequency\n+ MAC"),
+              ("Export", "SAP2000,\nMIDAS")]
     n = len(stages)
-    gap, x0 = 3.0, 1.0
+    gap, x0 = 2.6, 0.8
     w = (W - 2 * x0 - gap * (n - 1)) / n
-    yb, hb = 26.0, 17.0
+    yb, hb = 22.0, 14.5
     X = [x0 + i * (w + gap) for i in range(n)]
+    lh = 3.0                          # line height [mm] at 8 pt
 
-    def box(x, y, ww, hh, title, sub, fc, ec=INK2, lw=0.6, ls="solid"):
+    def box(x, y, ww, hh, title, sub, fc, ec=INK2, lw=0.6):
         ax.add_patch(FancyBboxPatch((x, y), ww, hh, boxstyle="round,pad=0,rounding_size=1.2",
-                                    fc=fc, ec=ec, lw=lw, ls=ls))
-        ax.text(x + ww / 2, y + hh - 1.5, title, ha="center", va="top", fontsize=fs,
+                                    fc=fc, ec=ec, lw=lw))
+        nt, ns = title.count("\n") + 1, sub.count("\n") + 1
+        blk = nt * lh + 0.6 + ns * lh * 0.95          # title + details, centred in the box
+        top = y + hh / 2 + blk / 2
+        ax.text(x + ww / 2, top, title, ha="center", va="top", fontsize=fs,
                 fontweight="bold", color=INK, linespacing=1.0)
-        ax.text(x + ww / 2, y + 1.3, sub, ha="center", va="bottom", fontsize=fs - 1.5,
-                color=INK2, linespacing=1.0)
+        ax.text(x + ww / 2, top - nt * lh - 0.6, sub, ha="center", va="top", fontsize=fsd,
+                color=INK2, linespacing=1.1)
 
-    def arrow(p, q, ls="solid", col=INK2, rad=0.0, lw=0.6):
-        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=5, lw=lw,
-                                     color=col, ls=ls, shrinkA=0, shrinkB=0,
+    def arrow(p, q, ls="solid", col=INK2, rad=0.0, lw=0.6, ms=5):
+        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=ms, lw=lw,
+                                     color=col, linestyle=ls, shrinkA=0, shrinkB=0,
+                                     joinstyle="miter", capstyle="butt",
                                      connectionstyle=f"arc3,rad={rad}"))
 
-    ao = (X[2] - 1.2, yb - 1.8, X[6] + w - X[2] + 2.4, hb + 3.6)
+    ao = (X[2] - 1.0, yb - 1.4, X[6] + w - X[2] + 2.0, hb + 2.8)
     ax.add_patch(FancyBboxPatch(ao[:2], ao[2], ao[3], boxstyle="round,pad=0,rounding_size=1.5",
                                 fc="#f2f2f2", ec="none", zorder=0))
-    ax.text(ao[0] + ao[2] / 2, ao[1] + ao[3] + 0.8, "AO-IR JSON per stage (inspectable, re-runnable)",
-            ha="center", va="bottom", fontsize=fs - 1, color=INK2, style="italic")
-    for i, (t, s) in enumerate(stages):
-        box(X[i], yb, w, hb, t, s, "white")
+    ax.text(ao[0] + 1.0, ao[1] + ao[3] + 0.6, "AO-IR files per stage (inspectable, re-runnable)",
+            ha="left", va="bottom", fontsize=fsd, color=INK2, style="italic")
+    for i, (t, sb) in enumerate(stages):
+        box(X[i], yb, w, hb, t, sb, "white")
         if i:
             arrow((X[i - 1] + w, yb + hb / 2), (X[i], yb + hb / 2))
 
-    # EIL
-    xe, we, ye, he = X[3] + w / 2, X[7] + w / 2 - (X[3] + w / 2), 2.0, 11.0
+    # Engineer Input Layer
+    xe = X[3] + w * 0.35
+    we = X[7] + w * 0.65 - xe
+    ye, he = 1.0, 11.0
     eil = "#D55E00"
-    sub = "eil/manual_edits.json: edits matched by coordinates or IFC GlobalId,\nreplayed on every run"
+    sub = "Corrections keyed to coordinates or IFC GlobalId, replayed at every run"
     if S:
-        f, a = S["final_eil"], S["authoring"]
-        sub += (f"\n{f['records']} records from {a['actions']} viewer saves "
-                f"({a['bulk']} bulk), ~{a['active_minutes'] / 60:.1f} h")
+        f, a_ = S["final_eil"], S["authoring"]
+        sub += (f"\n{f['records']} records from {a_['actions']} viewer saves "
+                f"({a_['bulk']} bulk saves)")
     ax.add_patch(FancyBboxPatch((xe, ye), we, he, boxstyle="round,pad=0,rounding_size=1.2",
                                 fc="#fbe9e0", ec=eil, lw=0.8))
-    ax.text(xe + we / 2, ye + he - 1.6, "Engineer Interaction Layer (EIL)", ha="center",
+    ax.text(xe + we / 2, ye + he - 1.2, "Engineer Input Layer (EIL)", ha="center",
             va="top", fontsize=fs, fontweight="bold", color=INK)
-    ax.text(xe + we / 2, ye + 1.3, sub, ha="center", va="bottom", fontsize=fs - 1.5,
+    ax.text(xe + we / 2, ye + he - 1.2 - lh - 0.5, sub, ha="center", va="top", fontsize=fsd,
             color=INK2, linespacing=1.05)
-    # viewers write the EIL (dashed), the EIL is replayed in control step 10 (solid)
-    for i, lab in ((4, "view control"), (5, "view bc"), (6, "view orientation")):
+    # viewers write the EIL (dashed); the EIL is replayed in control (solid)
+    for i, lab in ((4, "control\nviewer"), (5, "BC\nviewer"), (6, "orientation\nviewer")):
         xm = X[i] + w * 0.62
-        arrow((xm, yb), (xm, ye + he), ls=(0, (2.5, 1.5)), col=eil)
+        arrow((xm, yb), (xm, ye + he), ls=(0, (3.0, 2.0)), col=eil, lw=0.7)
         ax.text(xm + 0.8, (yb + ye + he) / 2, lab, ha="left", va="center",
-                fontsize=fs - 1.5, color=eil)
+                fontsize=fsd, color=eil, linespacing=1.0)
     xr = X[4] + w * 0.22
-    arrow((xr, ye + he), (xr, yb), col=eil, lw=0.8)
+    arrow((xr, ye + he), (xr, yb), ls="solid", col=eil, lw=1.1, ms=6)
     ax.text(xr - 0.8, (yb + ye + he) / 2, "replay", ha="right", va="center",
-            fontsize=fs - 1.5, color=eil)
+            fontsize=fsd, color=eil)
     # updating loop
-    arrow((X[7] + w / 2, yb + hb), (X[6] + w / 2, yb + hb), rad=0.45, col=INK2)
-    ax.text((X[6] + X[7] + w) / 2, yb + hb + 5.6, "updated parameters", ha="center",
-            va="bottom", fontsize=fs - 1.5, color=INK2)
+    arrow((X[7] + w / 2, yb + hb), (X[6] + w / 2, yb + hb), rad=0.35, col=INK2)
+    ax.text((X[6] + X[7] + w) / 2, yb + hb + 4.6, "updated parameters", ha="center",
+            va="bottom", fontsize=fsd, color=INK2)
     _save(fig, "fig_workflow")
     print("  workflow: fig_workflow" + (" (EIL counts from eil_stats.json)" if S else ""))
 
